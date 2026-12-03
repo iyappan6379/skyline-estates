@@ -15,7 +15,7 @@
   .nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px 22px}
   .logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.4rem;color:var(--navy)}
   .logo span{color:var(--teal)}
-  nav a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500;margin-left:26px}
+  nav a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500;margin-left:26px;transition:color .3s ease}
   nav a:hover{color:var(--teal)}
   .btn{display:inline-block;background:var(--teal);color:#fff;font-weight:600;font-size:.88rem;padding:12px 26px;border-radius:8px;text-decoration:none;transition:.25s;border:none;cursor:pointer}
   .btn:hover{background:var(--teal2)}
@@ -29,6 +29,17 @@
   .searchbar select,.searchbar input{flex:1;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--ink)}
   .hero .trust{margin-top:26px;font-size:.85rem;color:#9fc3d8}
   .hero .trust b{color:#fff}
+  .hero{position:relative;overflow:hidden}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.30}
+  .hero-content{position:relative;z-index:2}
+  .hero-content>*{animation:heroIn .9s ease both}
+  .hero-content>*:nth-child(2){animation-delay:.12s}
+  .hero-content>*:nth-child(3){animation-delay:.24s}
+  .hero-content>*:nth-child(4){animation-delay:.36s}
+  @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  /* scroll reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .rv.visible{opacity:1;transform:translateY(0)}
   section{padding:78px 22px}
   .wrap{max-width:1180px;margin:auto}
   .kicker{color:var(--teal);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:.73rem;text-align:center}
@@ -40,8 +51,12 @@
   .carousel:hover .track{animation-play-state:paused}
   @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .prop{width:330px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 8px 22px rgba(14,42,71,.06)}
-  .prop .img{height:170px;position:relative}
-  .prop .img::after{content:attr(data-tag);position:absolute;top:12px;left:12px;background:var(--teal);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:1px;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+  .prop .img{height:170px;position:relative;overflow:hidden}
+  .prop .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+  .prop{transition:transform .35s ease,box-shadow .35s ease}
+  .prop:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(14,42,71,.16)}
+  .prop:hover .img img{transform:scale(1.08)}
+  .prop .img::after{content:attr(data-tag);position:absolute;z-index:2;top:12px;left:12px;background:var(--teal);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:1px;padding:4px 10px;border-radius:20px;text-transform:uppercase}
   .g1{background:linear-gradient(135deg,#7fb5d9,#0e2a47)} .g2{background:linear-gradient(135deg,#ffd9a0,#e07b39)}
   .g3{background:linear-gradient(135deg,#a8e0d0,#0b8383)} .g4{background:linear-gradient(135deg,#d9c7f0,#5b3a8e)}
   .g5{background:linear-gradient(135deg,#f5b8c4,#a8324f)} .g6{background:linear-gradient(135deg,#b8d98a,#4a7a1e)}
@@ -52,7 +67,8 @@
   .prop .feats{display:flex;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
   /* features */
   .feats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px;transition:transform .35s ease,box-shadow .35s ease}
+  .feat:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(14,42,71,.12)}
   .feat .ic{width:48px;height:48px;border-radius:12px;background:#e6f5f5;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
   .feat h3{font-size:1.08rem;margin-bottom:6px}
   .feat p{color:var(--muted);font-size:.92rem}
@@ -86,6 +102,8 @@
 </header>
 
 <div class="hero">
+  <img class="hero-img" src="https://images.pexels.com/photos/7587880/pexels-photo-7587880.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Stylish modern house exterior with a green yard">
+  <div class="hero-content">
   <h1>Find a home you'll <span>love to live in</span></h1>
   <p>Verified apartments, villas and plots across Bengaluru — transparent prices, zero-pressure site visits, paperwork handled end to end.</p>
   <form class="searchbar" onsubmit="event.preventDefault();document.getElementById('listings').scrollIntoView({behavior:'smooth'});">
@@ -95,6 +113,7 @@
     <button class="btn navy" type="submit">Search Homes</button>
   </form>
   <div class="trust"><b>850+</b> families housed &nbsp;·&nbsp; <b>100%</b> title-verified listings &nbsp;·&nbsp; <b>4.8/5</b> client rating</div>
+  </div>
 </div>
 
 <section id="listings" style="padding-bottom:40px">
@@ -104,12 +123,12 @@
     <p class="sub">Hand-picked homes, updated this week. Hover to pause and take a closer look.</p>
   </div>
   <div class="carousel"><div class="track" id="propTrack">
-    <div class="prop"><div class="img g1" data-tag="New"></div><div class="body"><div class="price">₹1.45 Cr</div><h3>Skyview Residency, 3 BHK</h3><div class="loc">Whitefield, Bengaluru</div><div class="feats"><span>🛏 3 Bed</span><span>🛁 3 Bath</span><span>📐 1,650 sq.ft</span></div></div></div>
-    <div class="prop"><div class="img g2" data-tag="Hot"></div><div class="body"><div class="price">₹2.9 Cr</div><h3>Palm Grove Villa, 4 BHK</h3><div class="loc">Sarjapur Road, Bengaluru</div><div class="feats"><span>🛏 4 Bed</span><span>🛁 4 Bath</span><span>📐 3,200 sq.ft</span></div></div></div>
-    <div class="prop"><div class="img g3" data-tag="Verified"></div><div class="body"><div class="price">₹86 L</div><h3>Lakeview Heights, 2 BHK</h3><div class="loc">Hebbal, Bengaluru</div><div class="feats"><span>🛏 2 Bed</span><span>🛁 2 Bath</span><span>📐 1,120 sq.ft</span></div></div></div>
-    <div class="prop"><div class="img g4" data-tag="New"></div><div class="body"><div class="price">₹1.1 Cr</div><h3>Urban Nest, 3 BHK</h3><div class="loc">Koramangala, Bengaluru</div><div class="feats"><span>🛏 3 Bed</span><span>🛁 2 Bath</span><span>📐 1,480 sq.ft</span></div></div></div>
-    <div class="prop"><div class="img g5" data-tag="Premium"></div><div class="body"><div class="price">₹3.6 Cr</div><h3>The Meridian Penthouse</h3><div class="loc">MG Road, Bengaluru</div><div class="feats"><span>🛏 4 Bed</span><span>🛁 5 Bath</span><span>📐 4,050 sq.ft</span></div></div></div>
-    <div class="prop"><div class="img g6" data-tag="Value"></div><div class="body"><div class="price">₹58 L</div><h3>Green Acre Plot, 30×50</h3><div class="loc">Devanahalli, Bengaluru</div><div class="feats"><span>📐 1,500 sq.ft</span><span>🧭 East Facing</span><span>📄 Clear Title</span></div></div></div>
+    <div class="prop"><div class="img g1" data-tag="New"><img loading="lazy" src="https://images.pexels.com/photos/7534270/pexels-photo-7534270.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Open-plan living room and kitchen of Skyview Residency apartment"></div><div class="body"><div class="price">₹1.45 Cr</div><h3>Skyview Residency, 3 BHK</h3><div class="loc">Whitefield, Bengaluru</div><div class="feats"><span>🛏 3 Bed</span><span>🛁 3 Bath</span><span>📐 1,650 sq.ft</span></div></div></div>
+    <div class="prop"><div class="img g2" data-tag="Hot"><img loading="lazy" src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Contemporary two-storey luxury villa exterior with driveway and garden"></div><div class="body"><div class="price">₹2.9 Cr</div><h3>Palm Grove Villa, 4 BHK</h3><div class="loc">Sarjapur Road, Bengaluru</div><div class="feats"><span>🛏 4 Bed</span><span>🛁 4 Bath</span><span>📐 3,200 sq.ft</span></div></div></div>
+    <div class="prop"><div class="img g3" data-tag="Verified"><img loading="lazy" src="https://images.pexels.com/photos/7031723/pexels-photo-7031723.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bright living room with open kitchen in Lakeview Heights apartment"></div><div class="body"><div class="price">₹86 L</div><h3>Lakeview Heights, 2 BHK</h3><div class="loc">Hebbal, Bengaluru</div><div class="feats"><span>🛏 2 Bed</span><span>🛁 2 Bath</span><span>📐 1,120 sq.ft</span></div></div></div>
+    <div class="prop"><div class="img g4" data-tag="New"><img loading="lazy" src="https://images.pexels.com/photos/6186821/pexels-photo-6186821.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cozy contemporary living room in Urban Nest apartment"></div><div class="body"><div class="price">₹1.1 Cr</div><h3>Urban Nest, 3 BHK</h3><div class="loc">Koramangala, Bengaluru</div><div class="feats"><span>🛏 3 Bed</span><span>🛁 2 Bath</span><span>📐 1,480 sq.ft</span></div></div></div>
+    <div class="prop"><div class="img g5" data-tag="Premium"><img loading="lazy" src="https://images.pexels.com/photos/6301168/pexels-photo-6301168.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern designer kitchen interior of The Meridian Penthouse"></div><div class="body"><div class="price">₹3.6 Cr</div><h3>The Meridian Penthouse</h3><div class="loc">MG Road, Bengaluru</div><div class="feats"><span>🛏 4 Bed</span><span>🛁 5 Bath</span><span>📐 4,050 sq.ft</span></div></div></div>
+    <div class="prop"><div class="img g6" data-tag="Value"><img loading="lazy" src="https://images.pexels.com/photos/7598365/pexels-photo-7598365.jpeg?auto=compress&cs=tinysrgb&w=800" alt="House with a lush green yard at Green Acre, Devanahalli"></div><div class="body"><div class="price">₹58 L</div><h3>Green Acre Plot, 30×50</h3><div class="loc">Devanahalli, Bengaluru</div><div class="feats"><span>📐 1,500 sq.ft</span><span>🧭 East Facing</span><span>📄 Clear Title</span></div></div></div>
   </div></div>
 </section>
 
@@ -168,6 +187,16 @@
   // duplicate listings so the carousel loops seamlessly
   const t = document.getElementById('propTrack');
   t.innerHTML += t.innerHTML;
+  // scroll reveal for sections and cards
+  const rio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      rio.unobserve(e.target);
+      setTimeout(() => e.target.classList.remove('rv','visible'), 950);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.feat,.quote,.kicker,.stitle,.sub').forEach(el => { el.classList.add('rv'); rio.observe(el); });
 </script>
 </body>
 </html>
